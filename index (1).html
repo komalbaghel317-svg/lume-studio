@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lume Studio — Aesthetic 4K Wallpapers, Phone Themes & Digital Notes</title>
+<meta name="description" content="Aesthetic 4K wallpapers, minimal phone theme packs and custom interactive digital gift notes. Instant digital delivery.">
+<meta name="theme-color" content="#0b0a0c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='28' fill='%230b0a0c'/><text x='50' y='70' font-size='64' text-anchor='middle' fill='%23e8c88b' font-family='serif'>L</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a0c; --gold:#e8c88b; --gold-deep:#b8975a;
+  --text:#f4ede1; --mute:#a69e90;
+  --glass:rgba(255,255,255,.045); --glass-hi:rgba(255,255,255,.075);
+  --line:rgba(232,200,139,.16); --line-hi:rgba(232,200,139,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  min-height:100vh; background:var(--bg); color:var(--text);
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif; font-weight:400; line-height:1.6;
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom); overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(600px 420px at 50% -6%, rgba(232,200,139,.17), transparent 70%),
+    radial-gradient(480px 380px at 105% 38%, rgba(184,151,90,.09), transparent 70%),
+    radial-gradient(520px 420px at -10% 82%, rgba(150,92,110,.10), transparent 70%);
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:100%;max-width:1000px;margin:0 auto;padding:0 18px}
+
+/* Hero */
+.hero{text-align:center;padding:52px 0 30px}
+.hero>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>:nth-child(2){animation-delay:.12s}
+.hero>:nth-child(3){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.mono{
+  position:relative; width:84px; height:84px; margin:0 auto 20px; border-radius:50%;
+  display:grid; place-items:center; background:var(--glass);
+  border:1px solid var(--line-hi);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  font-family:'Cormorant Garamond',serif; font-size:50px; font-weight:500; color:var(--gold); line-height:1;
+  box-shadow:0 0 44px rgba(232,200,139,.22), inset 0 0 22px rgba(232,200,139,.08);
+}
+.mono::after{
+  content:""; position:absolute; inset:-9px; border-radius:50%;
+  border:1px solid var(--line); animation:breathe 4.5s ease-in-out infinite;
+}
+@keyframes breathe{0%,100%{transform:scale(.97);opacity:.45}50%{transform:scale(1.06);opacity:1}}
+.mono span{transform:translateY(-3px)}
+h1{
+  font-family:'Cormorant Garamond',serif; font-weight:500; font-size:clamp(42px,11vw,64px);
+  letter-spacing:.04em; line-height:1.05;
+  background:linear-gradient(180deg,#f8e9c8,var(--gold) 55%,var(--gold-deep));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.bio{max-width:30ch;margin:14px auto 0;color:var(--mute);font-size:14px;font-weight:300;letter-spacing:.02em;text-wrap:balance}
+
+/* Tabs */
+.tabs-wrap{position:sticky;top:0;z-index:20;padding:10px 0 12px;margin-bottom:8px}
+.tabs{
+  position:relative; display:flex; gap:2px; max-width:440px; margin:0 auto; padding:4px;
+  border-radius:999px; background:rgba(20,18,16,.62); border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px);
+}
+.ind{
+  position:absolute; top:4px; left:0; height:calc(100% - 8px); width:0; border-radius:999px;
+  background:linear-gradient(135deg,rgba(232,200,139,.28),rgba(232,200,139,.1));
+  border:1px solid var(--line-hi); transition:transform .4s cubic-bezier(.3,.8,.3,1),width .4s cubic-bezier(.3,.8,.3,1);
+}
+.tab{
+  position:relative; flex:1; border:0; background:none; color:var(--mute); cursor:pointer;
+  font:500 12.5px/1 'Plus Jakarta Sans',sans-serif; padding:12px 6px; border-radius:999px;
+  white-space:nowrap; transition:color .3s;
+}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:var(--gold)}
+
+/* Grid & cards */
+.grid{display:grid;grid-template-columns:1fr;gap:18px;padding:10px 0 40px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr);gap:22px}.wrap{padding:0 28px}}
+.card{
+  display:flex; flex-direction:column; padding:12px; border-radius:26px;
+  background:var(--glass); border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
+  box-shadow:0 18px 50px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+  transition:opacity .22s ease, transform .22s ease, border-color .35s, box-shadow .35s;
+}
+.card:hover{border-color:var(--line-hi);box-shadow:0 22px 60px rgba(0,0,0,.5),0 0 40px rgba(232,200,139,.07), inset 0 1px 0 rgba(255,255,255,.08)}
+.card.out{opacity:0;transform:scale(.96) translateY(6px)}
+.card[hidden]{display:none}
+
+.preview{
+  position:relative; height:212px; border-radius:18px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; gap:0;
+  border:1px solid rgba(255,255,255,.06);
+}
+.p-gold{background:radial-gradient(circle at 50% 38%,rgba(232,200,139,.3),transparent 62%),linear-gradient(160deg,#17130d,#070606)}
+.p-night{background:radial-gradient(circle at 70% 25%,rgba(0,229,255,.22),transparent 55%),radial-gradient(circle at 25% 80%,rgba(255,43,214,.2),transparent 55%),#08060f}
+.p-rose{background:radial-gradient(circle at 50% 35%,rgba(214,112,140,.32),transparent 62%),linear-gradient(160deg,#1c0e14,#080507)}
+.p-note{background:radial-gradient(circle at 50% 30%,rgba(232,200,139,.2),transparent 60%),radial-gradient(circle at 80% 90%,rgba(214,112,140,.18),transparent 55%),#0c0909}
+
+.phone{
+  position:relative; width:94px; aspect-ratio:9/19; border-radius:18px; padding:3px;
+  background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.05));
+  box-shadow:0 14px 30px rgba(0,0,0,.6); flex:none;
+}
+.phone::before{content:"";position:absolute;top:8px;left:50%;width:26px;height:6px;margin-left:-13px;border-radius:9px;background:#000;z-index:2}
+.screen{position:relative;width:100%;height:100%;border-radius:15px;overflow:hidden;padding:24px 9px 9px}
+.phone.l{transform:rotate(-9deg) translateX(14px) scale(.9);z-index:1}
+.phone.r{transform:rotate(9deg) translateX(-14px) scale(.9);z-index:1}
+.phone.c{z-index:2}
+.phone.tall{width:112px}
+
+.s-gold{background:radial-gradient(circle at 50% 30%,rgba(232,200,139,.4),transparent 55%),linear-gradient(170deg,#1e1810,#060505)}
+.s-gold2{background:conic-gradient(from 210deg at 50% 70%,#0a0908,#3a2c15,#0a0908 55%,#6b5328 75%,#0a0908)}
+.s-n1{background:linear-gradient(165deg,#00e5ff55,#1a0638 45%,#ff2bd666),#0a0615}
+.s-n2{background:repeating-linear-gradient(0deg,rgba(0,229,255,.18) 0 1px,transparent 1px 14px),linear-gradient(180deg,#0b0620,#1f0a3a 60%,#ff2bd655)}
+.s-n3{background:radial-gradient(circle at 50% 78%,#ff2bd6aa,transparent 45%),linear-gradient(180deg,#050310,#120a2c)}
+.s-rose{background:radial-gradient(circle at 50% 24%,rgba(255,170,190,.45),transparent 50%),linear-gradient(170deg,#4a1a2c,#120609)}
+.s-note{background:linear-gradient(170deg,#1a1210,#070505);display:flex;flex-direction:column;gap:6px;justify-content:center}
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:62px}
+.icons i{aspect-ratio:1;border-radius:30%;border:1px solid rgba(232,200,139,.55);background:rgba(232,200,139,.1)}
+.rose .icons i{border-color:rgba(255,170,190,.6);background:rgba(255,170,190,.1)}
+.bub{height:15px;border-radius:9px;background:rgba(232,200,139,.2);border:1px solid rgba(232,200,139,.3)}
+.bub.s{width:62%}.bub.m{width:82%;align-self:flex-end;background:rgba(214,112,140,.25);border-color:rgba(214,112,140,.4)}
+.heart{text-align:center;color:var(--gold);font-size:22px;line-height:1;text-shadow:0 0 14px rgba(232,200,139,.7);animation:beat 2.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden}
+.bar b{display:block;width:55%;height:100%;background:var(--gold)}
+.tag{
+  position:absolute; right:10px; bottom:10px; padding:4px 10px; border-radius:99px; font-size:10.5px; font-weight:500;
+  background:rgba(0,0,0,.5); border:1px solid var(--line); color:var(--gold);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+}
+
+.body{display:flex;flex-direction:column;flex:1;padding:16px 8px 6px}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.badge{
+  padding:4px 11px; border-radius:99px; font-size:11px; font-weight:500; color:var(--gold);
+  background:rgba(232,200,139,.1); border:1px solid var(--line);
+}
+.price{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--gold);line-height:1}
+.card h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;line-height:1.15;margin-bottom:6px}
+.card p{color:var(--mute);font-size:13.5px;font-weight:300;margin-bottom:18px;flex:1}
+.actions{display:flex;gap:10px}
+.btn{
+  flex:1; text-align:center; padding:13px 14px; border-radius:14px; font-size:13.5px; font-weight:600;
+  border:1px solid var(--line-hi); cursor:pointer; position:relative; overflow:hidden;
+  transition:transform .2s, box-shadow .3s, background .3s, color .3s;
+}
+.btn:active{transform:scale(.97)}
+.btn.primary{color:#1a1409;background:linear-gradient(135deg,#f6dfae,var(--gold) 50%,var(--gold-deep));border-color:transparent}
+.btn.primary:hover{box-shadow:0 8px 26px rgba(232,200,139,.35)}
+.btn.ghost{color:var(--gold);background:rgba(232,200,139,.06)}
+.btn.ghost:hover{background:rgba(232,200,139,.14)}
+
+footer{text-align:center;padding:26px 18px 38px;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line);margin-top:6px}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="wrap hero">
+  <div class="mono" aria-hidden="true"><span>L</span></div>
+  <h1>Lume Studio</h1>
+  <p class="bio">Aesthetic 4K Wallpapers • Minimal Phone Themes • Custom Digital Notes</p>
+</header>
+
+<main class="wrap">
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist" aria-label="Product categories">
+      <span class="ind" aria-hidden="true"></span>
+      <button class="tab" role="tab" aria-selected="true" data-filter="all">All</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="themes">Themes</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="wallpapers">Wallpapers</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="notes">Digital Notes</button>
+    </div>
+  </div>
+
+  <section class="grid" id="grid" aria-live="polite">
+
+    <article class="card" data-cat="themes">
+      <div class="preview p-gold">
+        <div class="phone l"><div class="screen s-gold2"></div></div>
+        <div class="phone c tall"><div class="screen s-gold"><div class="icons" data-n="12"></div></div></div>
+        <div class="phone r"><div class="screen s-gold"></div></div>
+        <span class="tag">4K + 25 icons</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="badge">Theme Pack</span><span class="price">₹99</span></div>
+        <h3>Obsidian Gold Theme</h3>
+        <p>2 Matching 4K Wallpapers + 25 Minimal Gold Icons + Setup Guide (iOS &amp; Android).</p>
+        <div class="actions"><a class="btn primary js-buy" href="#" data-product="Obsidian Gold Theme">Buy Now</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="wallpapers">
+      <div class="preview p-night">
+        <div class="phone l"><div class="screen s-n2"></div></div>
+        <div class="phone c tall"><div class="screen s-n1"></div></div>
+        <div class="phone r"><div class="screen s-n3"></div></div>
+        <span class="tag">5 × 9:16 Ultra-HD</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="badge">4K Bundle</span><span class="price">₹49</span></div>
+        <h3>Midnight Aesthetic Pack</h3>
+        <p>5 Ultra-HD 9:16 Dark &amp; Cyberpunk Phone Wallpapers.</p>
+        <div class="actions"><a class="btn primary js-buy" href="#" data-product="Midnight Aesthetic Pack">Buy Now</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="themes">
+      <div class="preview p-rose">
+        <div class="phone c tall rose"><div class="screen s-rose"><div class="icons" data-n="12"></div></div></div>
+        <div class="phone r rose"><div class="screen s-rose"></div></div>
+        <span class="tag">25 custom icons</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="badge">Theme Pack</span><span class="price">₹99</span></div>
+        <h3>Velvet Rose Theme</h3>
+        <p>Soft Aesthetic Dark/Rose Theme with 25 Custom App Icons.</p>
+        <div class="actions"><a class="btn primary js-buy" href="#" data-product="Velvet Rose Theme">Buy Now</a></div>
+      </div>
+    </article>
+
+    <article class="card" data-cat="notes">
+      <div class="preview p-note">
+        <div class="phone c tall">
+          <div class="screen s-note">
+            <div class="bub s"></div><div class="bub m"></div><div class="heart">♥</div><div class="bub s"></div>
+            <div class="bar"><b></b></div>
+          </div>
+        </div>
+        <span class="tag">Photo + music</span>
+      </div>
+      <div class="body">
+        <div class="meta"><span class="badge">Interactive Gift</span><span class="price">₹149</span></div>
+        <h3>Custom Secret Web Note</h3>
+        <p>Personalized 3-step cinematic message page with photo &amp; music.</p>
+        <div class="actions">
+          <a class="btn ghost" href="https://komalbaghel317-svg.github.io/wish-maker/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          <a class="btn primary js-buy" href="#" data-product="Custom Secret Web Note">Order Custom</a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer>© 2026 Lume Studio • Instant Digital Delivery</footer>
+
+<script>
+  // ✏️ Change this one link to update every "Buy Now" / "Order Custom" button.
+  const BUY_LINK = "https://t.me/your_username";
+
+  // Point all buy buttons at BUY_LINK
+  document.querySelectorAll('.js-buy').forEach(a => {
+    a.href = BUY_LINK;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', a.textContent.trim() + ' — ' + a.dataset.product);
+  });
+
+  // Fill the mini icon grids in the phone previews
+  document.querySelectorAll('.icons').forEach(el => {
+    el.innerHTML = '<i></i>'.repeat(+el.dataset.n || 8);
+  });
+
+  // Category tabs with sliding indicator + smooth filtering
+  const tabs = [...document.querySelectorAll('.tab')];
+  const ind = document.querySelector('.ind');
+  const cards = [...document.querySelectorAll('.card')];
+
+  function placeIndicator() {
+    const t = tabs.find(x => x.getAttribute('aria-selected') === 'true');
+    ind.style.width = t.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+  }
+
+  function applyFilter(cat) {
+    cards.forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      if (show) {
+        if (card.hidden) {
+          card.hidden = false;
+          card.classList.add('out');
+          void card.offsetWidth;
+        }
+        card.classList.remove('out');
+      } else if (!card.hidden) {
+        card.classList.add('out');
+        setTimeout(() => {
+          if (card.classList.contains('out')) card.hidden = true;
+        }, 220);
+      }
+    });
+  }
+
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-selected', t === tab));
+    placeIndicator();
+    applyFilter(tab.dataset.filter);
+  }));
+
+  placeIndicator();
+  window.addEventListener('resize', placeIndicator);
+  window.addEventListener('load', placeIndicator);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeIndicator);
+</script>
+</body>
+</html>
